@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #e9ecef; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .box { background: white; padding: 50px; border-radius: 15px; text-align: center; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        h1 { color: #28a745; font-size: 40px; }
+        p { color: #666; font-size: 18px; }
+        button { margin-top: 20px; padding: 10px 25px; background: #dc3545; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1 id="greeting">Hi!</h1>
+        <p>You have successfully logged into your account.</p>
+        <button onclick="window.location.href='/'">Logout</button>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const name = params.get('user');
+        if (name) {
+            document.getElementById('greeting').innerText = `Hi, ${name}!`;
+        }
+    </script>
+</body>
+</html>
