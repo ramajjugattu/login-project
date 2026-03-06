@@ -9,10 +9,14 @@ app.use(express.static(__dirname)); // Serve HTML files from the current folder
 
 // DATABASE CONNECTION
 const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'root',
-    password: '', // Default XAMPP password is empty
-    database: 'login_db'
+    // Use the Render environment variables if they exist
+    host: process.env.DB_HOST || 'localhost',
+    port: process.env.DB_PORT || 3306,
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASS || '',
+    database: process.env.DB_NAME || 'login_db',
+    // SSL is required for almost all Cloud MySQL providers like Aiven
+    ssl: process.env.DB_HOST ? { rejectUnauthorized: false } : null
 });
 
 db.connect(err => {
